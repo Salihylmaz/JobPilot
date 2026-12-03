@@ -7,11 +7,11 @@ services:
       POSTGRES_PASSWORD: jobpilot_dev
       POSTGRES_DB: jobpilot
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U jobpilot -d jobpilot"]
+      test: [ "CMD-SHELL", "pg_isready -U jobpilot -d jobpilot" ]
       interval: 5s
       timeout: 3s
       retries: 5
