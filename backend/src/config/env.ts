@@ -5,9 +5,9 @@ import dotenv from 'dotenv';
 export const envSchema = z.object({
     NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
     PORT: z.coerce.number().default(3000),
-    DATABASE_URL: z.string().url("db linki girin").optional(),
+    DATABASE_URL: z.string().url("db linki girin"),
     API_KEY: z.string().min(1, "api key girin").optional(),
-    REDIS_URL: z.string().url("redis url girin").optional(),
+    REDIS_URL: z.string().url("redis url girin"),
     JWT_SECRET: z.string().min(1, "jwt secret girin").optional()
 });
 
