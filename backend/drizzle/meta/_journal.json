@@ -22,6 +22,13 @@
       "when": 1796478751578,
       "tag": "0002_pretty_mariko_yashida",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796485908005,
+      "tag": "0003_parallel_shatterstar",
+      "breakpoints": true
     }
   ]
 }

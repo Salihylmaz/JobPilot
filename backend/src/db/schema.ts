@@ -1,4 +1,4 @@
-import { pgTable, serial, varchar, timestamp, pgEnum, index, integer, text, real, unique } from "drizzle-orm/pg-core";
+import { pgTable, serial, varchar, timestamp, pgEnum, index, integer, text, real, unique, boolean, numeric } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
     id: serial("id").primaryKey(),
@@ -55,3 +55,46 @@ export const emails = pgTable(
     ],
 );
 
+export const draftType = pgEnum("draft_type", ["reply", "cover_letter"]);
+export const draftStatus = pgEnum("draft_status", ["pending", "approved", "rejected"]);
+
+export const drafts = pgTable(
+    "drafts",
+    {
+        id: serial("id").primaryKey(),
+        userId: integer("user_id")
+            .notNull()
+            .references(() => users.id, { onDelete: "cascade" }),
+        emailId: integer("email_id")
+            .references(() => emails.id, { onDelete: "set null" }),
+        applicationId: integer("application_id")
+            .references(() => applications.id, { onDelete: "set null" }),
+        type: draftType("type").notNull(),
+        content: text("content").notNull(),
+        status: draftStatus("status").notNull().default("pending"),
+        createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    },
+    (table) => [index("drafts_user_status_idx").on(table.userId, table.status)],
+);
+
+export const llmCalls = pgTable(
+    "llm_calls",
+    {
+        id: serial("id").primaryKey(),
+        userId: integer("user_id")
+            .notNull()
+            .references(() => users.id, { onDelete: "cascade" }),
+        task: varchar("task", { length: 100 }).notNull(),
+        model: varchar("model", { length: 100 }).notNull(),
+        inputTokens: integer("input_tokens").notNull(),
+        outputTokens: integer("output_tokens").notNull(),
+        costUsd: numeric("cost_usd", { precision: 10, scale: 6 }).notNull(),
+        latencyMs: integer("latency_ms").notNull(),
+        success: boolean("success").notNull().default(true),
+        createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    },
+    (table) => [
+        index("llm_calls_user_id_idx").on(table.userId),
+        index("llm_calls_created_at_idx").on(table.createdAt),
+    ],
+);
