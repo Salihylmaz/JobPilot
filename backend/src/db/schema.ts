@@ -1,4 +1,4 @@
-import { pgTable, serial, varchar, timestamp, pgEnum, index, integer, text } from "drizzle-orm/pg-core";
+import { pgTable, serial, varchar, timestamp, pgEnum, index, integer, text, real, unique } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
     id: serial("id").primaryKey(),
@@ -28,3 +28,30 @@ export const applications = pgTable(
     },
     (table) => [index("applications_user_id_idx").on(table.userId)],
 );
+
+export const emailCategory = pgEnum("email_category", [
+    "rejection", "interview_invite", "info_request", "offer", "irrelevant",
+]);
+
+export const emails = pgTable(
+    "emails",
+    {
+        id: serial("id").primaryKey(),
+        userId: integer("user_id")
+            .notNull()
+            .references(() => users.id, { onDelete: "cascade" }),
+        applicationId: integer("application_id")
+            .references(() => applications.id, { onDelete: "set null" }),
+        messageId: varchar("message_id", { length: 255 }).notNull(),
+        subject: varchar("subject", { length: 500 }).notNull(),
+        category: emailCategory("category"),
+        confidence: real("confidence"),
+        receivedAt: timestamp("received_at", { withTimezone: true }).notNull(),
+        createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    },
+    (table) => [
+        unique("emails_user_message_unique").on(table.userId, table.messageId),
+        index("emails_application_id_idx").on(table.applicationId),
+    ],
+);
+
