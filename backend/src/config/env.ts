@@ -8,7 +8,7 @@ export const envSchema = z.object({
     DATABASE_URL: z.string().url("db linki girin"),
     API_KEY: z.string().min(1, "api key girin").optional(),
     REDIS_URL: z.string().url("redis url girin"),
-    JWT_SECRET: z.string().min(1, "jwt secret girin").optional()
+    JWT_SECRET: z.string().min(32, "jwt secret girin")
 });
 
 dotenv.config();
