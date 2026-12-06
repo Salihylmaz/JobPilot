@@ -5,10 +5,11 @@ import { eq } from "drizzle-orm";
 import { db } from "../../db/client.js";
 import { users } from "../../db/schema.js";
 import { requireAuth } from "./auth.middleware.js";
+import { loginLimiter, registerLimiter } from "./auth.rateLimit.js";
 
 export const authRouter = Router();
 
-authRouter.post("/register", async (req, res) => {
+authRouter.post("/register", registerLimiter, async (req, res) => {
     const parsed = registerSchema.safeParse(req.body);
     if (!parsed.success) {
         return res.status(400).json({
@@ -29,7 +30,7 @@ authRouter.post("/register", async (req, res) => {
     }
 });
 
-authRouter.post("/login", async (req, res) => {
+authRouter.post("/login", registerLimiter, async (req, res) => {
     const parsed = loginSchema.safeParse(req.body);
     if (!parsed.success) {
         return res.status(400).json({
