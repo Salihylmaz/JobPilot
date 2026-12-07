@@ -30,7 +30,7 @@ authRouter.post("/register", registerLimiter, async (req, res) => {
     }
 });
 
-authRouter.post("/login", registerLimiter, async (req, res) => {
+authRouter.post("/login", loginLimiter, async (req, res) => {
     const parsed = loginSchema.safeParse(req.body);
     if (!parsed.success) {
         return res.status(400).json({
