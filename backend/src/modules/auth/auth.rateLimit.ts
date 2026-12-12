@@ -7,6 +7,7 @@ export const loginLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     message: { error: "Çok fazla giriş denemesi, lütfen daha sonra tekrar deneyin" },
+    skip: () => process.env.NODE_ENV === "test",
 });
 
 // Kayıt: saatte IP başına en fazla 5
@@ -16,4 +17,5 @@ export const registerLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     message: { error: "Çok fazla kayıt denemesi, lütfen daha sonra tekrar deneyin" },
+    skip: () => process.env.NODE_ENV === "test",
 });

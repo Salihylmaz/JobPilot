@@ -6,11 +6,8 @@ import type {
     UpdateApplicationInput,
 } from "./applications.schemas.js";
 
-// Her fonksiyonun ilk parametresi userId. Bu değer her zaman giriş yapmış
-// kullanıcıdan (req.user.id) gelir, istek gövdesinden asla.
 
 export async function createApplication(userId: number, input: CreateApplicationInput) {
-    // userId spread'den SONRA yazılıyor: gövdede userId olsa bile ezilir.
     const [row] = await db
         .insert(applications)
         .values({ ...input, userId })
