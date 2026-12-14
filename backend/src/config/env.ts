@@ -8,10 +8,10 @@ export const envSchema = z.object({
     DATABASE_URL: z.string().url("db linki girin"),
     API_KEY: z.string().min(1, "api key girin").optional(),
     REDIS_URL: z.string().url("redis url girin"),
-    JWT_SECRET: z.string().min(32, "jwt secret girin")
+    JWT_SECRET: z.string().min(32, "jwt secret girin"),
+    WEBHOOK_SECRET: z.string().min(32, "webhook secret girin")
 });
 
-dotenv.config();
 dotenv.config({ quiet: true });
 
 const parsed = envSchema.safeParse(process.env);

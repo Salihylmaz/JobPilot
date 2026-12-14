@@ -32,6 +32,7 @@ jobs:
       DATABASE_URL: postgres://jobpilot:jobpilot_dev@localhost:5433/jobpilot_test
       REDIS_URL: redis://localhost:6379  
       JWT_SECRET: ci-only-not-a-real-secret-0123456789abcdef
+      WEBHOOK_SECRET: ci-only-webhook-secret-0123456789abcdef
 
     steps:
       - uses: actions/checkout@v4

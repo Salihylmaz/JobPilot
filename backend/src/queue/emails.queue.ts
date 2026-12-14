@@ -1,15 +1,24 @@
 import { Queue } from "bullmq";
 import { createRedisConnection } from "./connection.js";
+import { createHash } from "node:crypto";
 
 export const EMAILS_QUEUE_NAME = "emails";
 
 export interface EmailJobData {
+    userId: number;
     messageId: string;
     from: string;
     subject: string;
     body: string;
 }
 
+export async function addEmailJob(data: EmailJobData) {
+    const jobId = createHash("sha256")
+        .update(`${data.userId}:${data.messageId}`)
+        .digest("hex");
+
+    return emailsQueue.add("process-email", data, { jobId });
+}
 export const emailsQueue = new Queue<EmailJobData>(EMAILS_QUEUE_NAME, {
     connection: createRedisConnection(),
     defaultJobOptions: {
@@ -20,6 +29,3 @@ export const emailsQueue = new Queue<EmailJobData>(EMAILS_QUEUE_NAME, {
     },
 });
 
-export async function addEmailJob(data: EmailJobData) {
-    return emailsQueue.add("process-email", data);
-}
